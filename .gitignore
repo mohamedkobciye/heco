@@ -1,0 +1,5 @@
+config/db_config.php
+uploads/*
+!uploads/.htaccess
+!uploads/index.php
+*.zip

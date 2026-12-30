@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+# Keep the database file and docs private
+<FilesMatch "\.(sql|md|sample\.php)$">
+  Require all denied
+</FilesMatch>
+<Files "_public.php">
+  Require all denied
+</Files>
