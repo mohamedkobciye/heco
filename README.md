@@ -31,6 +31,9 @@ Public pages: `my-account.php` (balance and bills) and `request.php` (requests).
 Customers, bills, staff and prices are invented examples. Remove them under **Site content > Delete example data**, and enter the real prices under **Prices**.
 
 ## Hosting
-1. Create a database and user. Copy `config/db_config.sample.php` to `config/db_config.php` and fill in the details.
-2. Upload the folder and open the site once. The tables and example data are created.
-3. Online, the password `heco12345` does not work. Set your own in the terminal: `php config/set-password.php`
+1. Create a database and user, then upload the folder.
+2. In the hosting terminal, inside the folder, run `php config/setup.php DATABASE_NAME DATABASE_USER`.
+   It asks for the database password and then for a new admin password. Tables and example data are created by itself.
+3. Without a terminal, copy `config/db_config.sample.php` to `config/db_config.php` and fill in the details.
+
+Online, the password `heco12345` does not work. To change the admin password later: `php config/set-password.php`
