@@ -15,13 +15,20 @@ if ($name === '' || $user === '') {
 }
 echo "Database password (paste it and press Enter, it stays hidden): ";
 @shell_exec('stty -echo 2>/dev/null');
-$pass = trim((string)fgets(STDIN));
+$line = (string)fgets(STDIN);
+// Some web terminals add invisible codes around pasted text
+$pass = trim((string)preg_replace('/\e\[[0-9;]*[A-Za-z~]|[\x00-\x1F\x7F]/', '', $line));
 @shell_exec('stty echo 2>/dev/null');
 echo "\n";
 try {
     new PDO("mysql:host=localhost;port=3306;dbname=$name;charset=utf8mb4", $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-} catch (PDOException) {
-    exit("The database did not accept that password. Nothing was changed. Run the command again.\n");
+} catch (PDOException $e) {
+    $why = match ((int)$e->getCode()) {
+        1045 => 'Wrong password or user.',
+        1044, 1049 => 'This user cannot open that database. Check the two names.',
+        default => 'No connection to MySQL (code ' . $e->getCode() . ').',
+    };
+    exit("Not accepted: $why I received " . strlen($pass) . " characters. Nothing was changed. Try again.\n");
 }
 $file = __DIR__ . '/db_config.php';
 $code = "<?php\n";
